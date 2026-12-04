@@ -3,163 +3,388 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>محرر كود أونلاين</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="google-site-verification" content="vTnnAMKNUqxC3HXmPrgXhViZsbBc618OKtZb9ntep8E" />
+  <meta name="description" content="محرر كود أونلاين يدعم العربية والإنجليزية، معاينة مباشرة لـ HTML وCSS وJavaScript، إدارة الملفات والمجلدات، الطرفية والإضافات، مع إمكانية تحميل نسخة سطح المكتب لنظام Windows." />
+  <title>محرر كود أونلاين — نسخة الويب وWindows وMac</title>
+  <style>
+    :root {
+      --bg: #0b1218;
+      --card: #121c24;
+      --card-2: #182530;
+      --text: #eef5f7;
+      --muted: #9bb0b8;
+      --accent: #14b8a6;
+      --accent-hover: #0d9488;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #132833 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    #hub-info-bar {
+      direction: rtl;
+      text-align: right;
+      background: #121c24;
+      color: #eef5f7;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 18px;
+      font-size: 14px;
+    }
+
+    .hub-info-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hub-info-text {
+      flex: 1 1 520px;
+      line-height: 1.6;
+    }
+
+    .hub-info-text strong {
+      color: #5eead4;
+    }
+
+    .hub-info-sub {
+      color: #9bb0b8;
+      display: block;
+      font-size: 12.5px;
+      margin-top: 2px;
+    }
+
+    .hub-info-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06201d;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 48px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .download-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .download-card h2 {
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .download-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .feature {
+      background: rgba(18, 28, 36, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .feature span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .notice {
+      margin-top: 28px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell" id="app">
-    <header class="topbar">
-      <div class="brand-block">
-        <div class="brand-mark" aria-hidden="true">&lt;/&gt;</div>
-        <div>
-          <p class="eyebrow" data-i18n="app.eyebrow">مساحة العمل</p>
-          <h1 data-i18n="app.title">محرر كود أونلاين</h1>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <span class="online-status">
-          <span class="status-dot"></span>
-          <span data-i18n="app.online">متصل</span>
+  <div id="hub-info-bar">
+    <div class="hub-info-inner">
+      <div class="hub-info-text">
+        <strong>محرر كود أونلاين:</strong>
+        اكتب وعاين أكواد HTML وCSS وJavaScript مباشرة في المتصفح مع إدارة الملفات والمجلدات، دعم العربية والإنجليزية، الطرفية، والإضافات.
+        <span class="hub-info-sub">
+          لتحميل نسخة سطح المكتب (Windows): حمّل ملف <strong>CodeEditorSetup.zip</strong>، فك الضغط، ثم شغّل التطبيق (وإذا ظهرت شاشة حماية Windows اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال»).
         </span>
-        <label class="language-picker" for="uiLanguageSelect">
-          <span data-i18n="app.uiLanguage">لغة الواجهة</span>
-          <select id="uiLanguageSelect" aria-label="لغة الواجهة" data-i18n-aria-label="app.uiLanguage">
-            <option value="ar">العربية</option>
-            <option value="en">English</option>
-          </select>
-        </label>
-        <button class="button button-quiet" id="newFileTopButton" type="button" data-i18n="actions.newFile">ملف جديد</button>
-        <button class="button button-quiet" id="openFileButton" type="button" data-i18n="actions.openFile">فتح ملف</button>
-        <input id="openFileInput" type="file" hidden multiple>
-        <button class="button button-quiet" id="openFolderButton" type="button" data-i18n="actions.openFolder">فتح مجلد</button>
-        <input id="openFolderInput" type="file" webkitdirectory directory multiple hidden>
-        <button class="button button-quiet" id="saveProjectButton" type="button" data-i18n="actions.saveProject">حفظ المشروع</button>
-        <button class="button button-quiet" id="saveAsButton" type="button" data-i18n="actions.saveAs">حفظ As</button>
-        <button class="button button-quiet" id="extensionsButton" type="button" data-i18n="actions.extensions">الإضافات</button>
-        <input id="installExtensionInput" type="file" accept=".js,application/javascript,text/javascript" hidden>
-        <button class="button button-quiet" id="resetProjectButton" type="button" data-i18n="actions.resetProject">إعادة ضبط</button>
-        <button class="button button-quiet" id="downloadButton" type="button" data-i18n="actions.download">تحميل المشروع</button>
-        <button class="button button-primary" id="runButton" type="button" data-i18n="actions.run">تشغيل</button>
       </div>
-    </header>
-
-    <section class="extensions-bar" id="extensionsPanel" hidden aria-label="مدير الإضافات">
-      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-        <strong data-i18n="extensions.title">الإضافات (Extensions)</strong>
-        <button class="button button-quiet" id="installExtensionButton" type="button" data-i18n="extensions.install">تثبيت إضافة (.js)</button>
-        <span id="extensionsStatusText" style="font-size: 13px; color: var(--muted);"></span>
+      <div class="hub-info-actions">
+        <a class="btn btn-primary btn-sm" id="barDownloadWindowsBtn" href="https://github.com/sultanyosef/code-editor-hub/releases/download/v1.0.0/CodeEditorSetup.zip" rel="noopener noreferrer" download>تحميل نسخة Windows</a>
+        <button type="button" class="btn btn-sm" id="hideHubInfoBtn">إخفاء الشرح</button>
       </div>
-      <div id="extensionsList" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"></div>
-    </section>
-
-    <main class="workspace">
-      <aside class="sidebar" aria-label="قائمة ملفات المشروع" data-i18n-aria-label="project.ariaLabel">
-        <div class="sidebar-heading">
-          <div>
-            <span class="section-label" data-i18n="project.label">المشروع</span>
-            <strong class="project-name" id="projectNameLabel">my-project</strong>
-          </div>
-          <button class="icon-button" id="newFileButton" type="button" aria-label="إنشاء ملف جديد" title="إنشاء ملف جديد" data-i18n-aria-label="actions.newFile">+</button>
-        </div>
-        <div class="file-toolbar">
-          <span data-i18n="project.files">الملفات</span>
-          <button class="text-button" id="deleteFileButton" type="button" data-i18n="actions.delete">حذف</button>
-        </div>
-        <ul class="file-list" id="fileList"></ul>
-        <div class="sidebar-tip">
-          <span class="tip-icon" aria-hidden="true">⌘</span>
-          <div>
-            <strong data-i18n="tip.title">اختصارات سريعة</strong>
-            <p data-i18n="tip.body">Ctrl + S للحفظ، وCtrl + Enter للتشغيل.</p>
-          </div>
-        </div>
-      </aside>
-
-      <section class="editor-area" aria-label="محرر الملفات">
-        <div class="editor-toolbar">
-          <div class="breadcrumbs">
-            <span id="breadcrumbProject">my-project</span>
-            <span>/</span>
-            <strong id="breadcrumbFile" title="انقر لتعديل اسم الملف" style="cursor: pointer;">index.html</strong>
-            <input id="renameFileInput" type="text" aria-label="تعديل اسم الملف" data-i18n-aria-label="actions.renameFile" hidden>
-            <button id="renameFileButton" class="text-button" type="button" data-i18n="actions.rename">تعديل الاسم</button>
-          </div>
-          <div class="editor-tools">
-            <label class="language-picker" for="languageSelect">
-              <span data-i18n="editor.language">اللغة</span>
-              <select id="languageSelect" aria-label="لغة الملف" data-i18n-aria-label="editor.language">
-                <option value="htmlmixed" data-i18n="languages.html">HTML</option>
-                <option value="css" data-i18n="languages.css">CSS</option>
-                <option value="javascript" data-i18n="languages.javascript">JavaScript</option>
-                <option value="python" data-i18n="languages.python">Python</option>
-                <option value="text/x-java" data-i18n="languages.java">Java</option>
-                <option value="text/x-csrc" data-i18n="languages.c">C</option>
-                <option value="text/x-c++src" data-i18n="languages.cpp">C++</option>
-                <option value="text/x-sql" data-i18n="languages.sql">SQL</option>
-                <option value="xml" data-i18n="languages.xml">XML</option>
-                <option value="shell" data-i18n="languages.shell">Shell / CMD</option>
-                <option value="markdown" data-i18n="languages.markdown">Markdown</option>
-                <option value="text/plain" data-i18n="languages.text">نص عادي</option>
-              </select>
-            </label>
-            <span class="save-state" id="saveState">محفوظ</span>
-          </div>
-        </div>
-
-        <div class="editor-host">
-          <textarea id="codeEditor" spellcheck="false" aria-label="محتوى الملف" data-i18n-aria-label="editor.codeEditor"></textarea>
-          <div class="fallback-editor" id="fallbackEditor" hidden>
-            <textarea id="fallbackCode" spellcheck="false" aria-label="محتوى الملف" data-i18n-aria-label="editor.codeEditor"></textarea>
-          </div>
-        </div>
-
-        <section class="bottom-panel" aria-label="الطرفية والمعاينة المباشرة">
-          <div class="panel-tabs">
-            <div class="tabs-left">
-              <button class="panel-tab active" id="previewTab" type="button" data-panel="previewPanel" data-i18n="panels.preview">المعاينة المباشرة</button>
-              <button class="panel-tab" id="terminalTab" type="button" data-panel="terminalPanel" data-i18n="panels.terminal">الطرفية</button>
-            </div>
-            <button class="text-button" id="clearTerminalButton" type="button" data-i18n="actions.clear">مسح</button>
-          </div>
-
-          <div class="panel-content preview-content" id="previewPanel">
-            <div class="preview-browserbar">
-              <span class="browser-dot" aria-hidden="true"></span>
-              <span class="browser-address" id="previewAddress">preview://index.html</span>
-              <span class="preview-live" id="previewLiveStatus">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span data-i18n="preview.live">مباشر</span>
-              </span>
-              <button class="preview-refresh" id="previewRefreshButton" type="button" data-i18n-aria-label="preview.refresh" aria-label="تحديث المعاينة">↻</button>
-            </div>
-            <iframe id="previewFrame" title="معاينة المشروع المباشرة" data-i18n-title="preview.title" sandbox="allow-scripts allow-forms allow-modals"></iframe>
-            <p class="preview-note" data-i18n="preview.note">تتحدث المعاينة تلقائياً أثناء تعديل ملفات HTML وCSS وJavaScript.</p>
-          </div>
-
-          <div class="panel-content" id="terminalPanel" hidden>
-            <div class="terminal-output" id="terminalOutput" aria-live="polite"></div>
-            <form class="terminal-form" id="terminalForm">
-              <span class="terminal-prompt">$</span>
-              <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" aria-label="أمر الطرفية" data-i18n-aria-label="terminal.inputLabel" data-i18n-placeholder="terminal.placeholder" placeholder="اكتب أمراً مثل help أو ls">
-            </form>
-          </div>
-        </section>
-      </section>
-    </main>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/shell/shell.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="main.js"></script>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">
+        <span class="brand-badge">&lt;/&gt;</span>
+        <span>محرر كود أونلاين</span>
+      </div>
+      <a class="btn btn-primary" href="./index.html">فتح المحرر أونلاين</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">متاح للويب وWindows وmacOS</span>
+      <h1>اكتب أكوادك وشغّل معاينتك فوراً من المتصفح أو سطح المكتب</h1>
+      <p>
+        محرر أكواد يدعم العربية والإنجليزية، إدارة الملفات والمجلدات، معاينة مباشرة لصفحات الويب، طرفية أوامر، ونظام إضافات، مع إمكانية تحميل نسخة سطح المكتب لنظامي Windows وmacOS.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./index.html">ابدأ الآن أونلاين</a>
+        <a class="btn" href="#downloads">تحميل لـ Windows وMac</a>
+      </div>
+    </section>
+
+    <section class="downloads-grid" id="downloads">
+      <article class="download-card">
+        <div>
+          <h2>تحميل لـ Windows</h2>
+          <div class="meta">Windows 10 / 11 (64-bit) • CodeEditorSetup.zip</div>
+          <p>
+            حمّل الملف المضغوط، فك الضغط عنه، ثم شغّل التطبيق. إذا ظهرت شاشة حماية Windows اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».
+          </p>
+        </div>
+        <a class="btn btn-primary" id="downloadWindowsBtn" href="https://github.com/sultanyosef/code-editor-hub/releases/download/v1.0.0/CodeEditorSetup.zip" rel="noopener noreferrer" download>تحميل نسخة Windows</a>
+      </article>
+
+      <article class="download-card">
+        <div>
+          <h2>تحميل لـ macOS</h2>
+          <div class="meta">macOS (Apple Silicon / Intel) • صيغة .dmg</div>
+          <p>نسخة مخصصة لأجهزة Mac للعمل مباشرة من سطح المكتب بواجهة سريعة ومستقرة.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="downloadMacBtn">تحميل نسخة macOS</button>
+      </article>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <strong>معاينة مباشرة</strong>
+        <span>تحديث فوري لملفات HTML وCSS وJavaScript أثناء الكتابة.</span>
+      </div>
+      <div class="feature">
+        <strong>إدارة الملفات والمجلدات</strong>
+        <span>إنشاء، تعديل، فتح مجلدات، حفظ المشروع، وتصديره كملف مضغوط.</span>
+      </div>
+      <div class="feature">
+        <strong>دعم اللغتين العربية والإنجليزية</strong>
+        <span>تبديل اتجاه الواجهة والنصوص بضغطة زر.</span>
+      </div>
+      <div class="feature">
+        <strong>إضافات وطرفية</strong>
+        <span>تشغيل أوامر سريعة وتثبيت إضافات برمجية بامتداد .js.</span>
+      </div>
+    </section>
+
+    <div class="notice" id="statusNotice" role="status" aria-live="polite">
+      نسخة Windows (v1.0.0) متاحة للتحميل المباشر عبر GitHub Releases.
+    </div>
+  </div>
+
+  <script>
+    const DOWNLOAD_LINKS = {
+      windows: 'https://github.com/sultanyosef/code-editor-hub/releases/download/v1.0.0/CodeEditorSetup.zip',
+      mac: ''
+    };
+
+    const barWinBtn = document.getElementById('barDownloadWindowsBtn');
+    const winBtn = document.getElementById('downloadWindowsBtn');
+    const macBtn = document.getElementById('downloadMacBtn');
+    const hideBarBtn = document.getElementById('hideHubInfoBtn');
+    const hubInfoBar = document.getElementById('hub-info-bar');
+    const notice = document.getElementById('statusNotice');
+
+    function bindWindowsDownload(btn) {
+      if (!btn || !DOWNLOAD_LINKS.windows.trim()) return;
+      btn.href = DOWNLOAD_LINKS.windows.trim();
+      btn.addEventListener('click', () => {
+        if (notice) {
+          notice.textContent = 'جاري بدء تحميل نسخة Windows (CodeEditorSetup.zip)...';
+        }
+      });
+    }
+
+    bindWindowsDownload(barWinBtn);
+    bindWindowsDownload(winBtn);
+
+    if (hideBarBtn && hubInfoBar) {
+      hideBarBtn.addEventListener('click', () => {
+        hubInfoBar.style.display = 'none';
+      });
+    }
+
+    if (macBtn) {
+      macBtn.addEventListener('click', () => {
+        if (DOWNLOAD_LINKS.mac && DOWNLOAD_LINKS.mac.trim()) {
+          if (notice) {
+            notice.textContent = 'جاري بدء تحميل نسخة macOS...';
+          }
+          window.open(DOWNLOAD_LINKS.mac.trim(), '_blank', 'noopener,noreferrer');
+        } else if (notice) {
+          notice.textContent = 'نسخة macOS غير متوفرة حالياً.';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
