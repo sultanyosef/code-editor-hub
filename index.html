@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محرر كود أونلاين</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">&lt;/&gt;</div>
+        <div>
+          <p class="eyebrow" data-i18n="app.eyebrow">مساحة العمل</p>
+          <h1 data-i18n="app.title">محرر كود أونلاين</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="online-status">
+          <span class="status-dot"></span>
+          <span data-i18n="app.online">متصل</span>
+        </span>
+        <label class="language-picker" for="uiLanguageSelect">
+          <span data-i18n="app.uiLanguage">لغة الواجهة</span>
+          <select id="uiLanguageSelect" aria-label="لغة الواجهة" data-i18n-aria-label="app.uiLanguage">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <button class="button button-quiet" id="newFileTopButton" type="button" data-i18n="actions.newFile">ملف جديد</button>
+        <button class="button button-quiet" id="openFileButton" type="button" data-i18n="actions.openFile">فتح ملف</button>
+        <input id="openFileInput" type="file" hidden multiple>
+        <button class="button button-quiet" id="openFolderButton" type="button" data-i18n="actions.openFolder">فتح مجلد</button>
+        <input id="openFolderInput" type="file" webkitdirectory directory multiple hidden>
+        <button class="button button-quiet" id="saveProjectButton" type="button" data-i18n="actions.saveProject">حفظ المشروع</button>
+        <button class="button button-quiet" id="saveAsButton" type="button" data-i18n="actions.saveAs">حفظ As</button>
+        <button class="button button-quiet" id="extensionsButton" type="button" data-i18n="actions.extensions">الإضافات</button>
+        <input id="installExtensionInput" type="file" accept=".js,application/javascript,text/javascript" hidden>
+        <button class="button button-quiet" id="resetProjectButton" type="button" data-i18n="actions.resetProject">إعادة ضبط</button>
+        <button class="button button-quiet" id="downloadButton" type="button" data-i18n="actions.download">تحميل المشروع</button>
+        <button class="button button-primary" id="runButton" type="button" data-i18n="actions.run">تشغيل</button>
+      </div>
+    </header>
+
+    <section class="extensions-bar" id="extensionsPanel" hidden aria-label="مدير الإضافات">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <strong data-i18n="extensions.title">الإضافات (Extensions)</strong>
+        <button class="button button-quiet" id="installExtensionButton" type="button" data-i18n="extensions.install">تثبيت إضافة (.js)</button>
+        <span id="extensionsStatusText" style="font-size: 13px; color: var(--muted);"></span>
+      </div>
+      <div id="extensionsList" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"></div>
+    </section>
+
+    <main class="workspace">
+      <aside class="sidebar" aria-label="قائمة ملفات المشروع" data-i18n-aria-label="project.ariaLabel">
+        <div class="sidebar-heading">
+          <div>
+            <span class="section-label" data-i18n="project.label">المشروع</span>
+            <strong class="project-name" id="projectNameLabel">my-project</strong>
+          </div>
+          <button class="icon-button" id="newFileButton" type="button" aria-label="إنشاء ملف جديد" title="إنشاء ملف جديد" data-i18n-aria-label="actions.newFile">+</button>
+        </div>
+        <div class="file-toolbar">
+          <span data-i18n="project.files">الملفات</span>
+          <button class="text-button" id="deleteFileButton" type="button" data-i18n="actions.delete">حذف</button>
+        </div>
+        <ul class="file-list" id="fileList"></ul>
+        <div class="sidebar-tip">
+          <span class="tip-icon" aria-hidden="true">⌘</span>
+          <div>
+            <strong data-i18n="tip.title">اختصارات سريعة</strong>
+            <p data-i18n="tip.body">Ctrl + S للحفظ، وCtrl + Enter للتشغيل.</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="editor-area" aria-label="محرر الملفات">
+        <div class="editor-toolbar">
+          <div class="breadcrumbs">
+            <span id="breadcrumbProject">my-project</span>
+            <span>/</span>
+            <strong id="breadcrumbFile" title="انقر لتعديل اسم الملف" style="cursor: pointer;">index.html</strong>
+            <input id="renameFileInput" type="text" aria-label="تعديل اسم الملف" data-i18n-aria-label="actions.renameFile" hidden>
+            <button id="renameFileButton" class="text-button" type="button" data-i18n="actions.rename">تعديل الاسم</button>
+          </div>
+          <div class="editor-tools">
+            <label class="language-picker" for="languageSelect">
+              <span data-i18n="editor.language">اللغة</span>
+              <select id="languageSelect" aria-label="لغة الملف" data-i18n-aria-label="editor.language">
+                <option value="htmlmixed" data-i18n="languages.html">HTML</option>
+                <option value="css" data-i18n="languages.css">CSS</option>
+                <option value="javascript" data-i18n="languages.javascript">JavaScript</option>
+                <option value="python" data-i18n="languages.python">Python</option>
+                <option value="text/x-java" data-i18n="languages.java">Java</option>
+                <option value="text/x-csrc" data-i18n="languages.c">C</option>
+                <option value="text/x-c++src" data-i18n="languages.cpp">C++</option>
+                <option value="text/x-sql" data-i18n="languages.sql">SQL</option>
+                <option value="xml" data-i18n="languages.xml">XML</option>
+                <option value="shell" data-i18n="languages.shell">Shell / CMD</option>
+                <option value="markdown" data-i18n="languages.markdown">Markdown</option>
+                <option value="text/plain" data-i18n="languages.text">نص عادي</option>
+              </select>
+            </label>
+            <span class="save-state" id="saveState">محفوظ</span>
+          </div>
+        </div>
+
+        <div class="editor-host">
+          <textarea id="codeEditor" spellcheck="false" aria-label="محتوى الملف" data-i18n-aria-label="editor.codeEditor"></textarea>
+          <div class="fallback-editor" id="fallbackEditor" hidden>
+            <textarea id="fallbackCode" spellcheck="false" aria-label="محتوى الملف" data-i18n-aria-label="editor.codeEditor"></textarea>
+          </div>
+        </div>
+
+        <section class="bottom-panel" aria-label="الطرفية والمعاينة المباشرة">
+          <div class="panel-tabs">
+            <div class="tabs-left">
+              <button class="panel-tab active" id="previewTab" type="button" data-panel="previewPanel" data-i18n="panels.preview">المعاينة المباشرة</button>
+              <button class="panel-tab" id="terminalTab" type="button" data-panel="terminalPanel" data-i18n="panels.terminal">الطرفية</button>
+            </div>
+            <button class="text-button" id="clearTerminalButton" type="button" data-i18n="actions.clear">مسح</button>
+          </div>
+
+          <div class="panel-content preview-content" id="previewPanel">
+            <div class="preview-browserbar">
+              <span class="browser-dot" aria-hidden="true"></span>
+              <span class="browser-address" id="previewAddress">preview://index.html</span>
+              <span class="preview-live" id="previewLiveStatus">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="preview.live">مباشر</span>
+              </span>
+              <button class="preview-refresh" id="previewRefreshButton" type="button" data-i18n-aria-label="preview.refresh" aria-label="تحديث المعاينة">↻</button>
+            </div>
+            <iframe id="previewFrame" title="معاينة المشروع المباشرة" data-i18n-title="preview.title" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+            <p class="preview-note" data-i18n="preview.note">تتحدث المعاينة تلقائياً أثناء تعديل ملفات HTML وCSS وJavaScript.</p>
+          </div>
+
+          <div class="panel-content" id="terminalPanel" hidden>
+            <div class="terminal-output" id="terminalOutput" aria-live="polite"></div>
+            <form class="terminal-form" id="terminalForm">
+              <span class="terminal-prompt">$</span>
+              <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" aria-label="أمر الطرفية" data-i18n-aria-label="terminal.inputLabel" data-i18n-placeholder="terminal.placeholder" placeholder="اكتب أمراً مثل help أو ls">
+            </form>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/shell/shell.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

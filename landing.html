@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محرر كود أونلاين — نسخة الويب وWindows وMac</title>
+  <style>
+    :root {
+      --bg: #0b1218;
+      --card: #121c24;
+      --card-2: #182530;
+      --text: #eef5f7;
+      --muted: #9bb0b8;
+      --accent: #14b8a6;
+      --accent-hover: #0d9488;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #132833 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06201d;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 48px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .download-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .download-card h2 {
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .download-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .feature {
+      background: rgba(18, 28, 36, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .feature span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .notice {
+      margin-top: 28px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">
+        <span class="brand-badge">&lt;/&gt;</span>
+        <span>محرر كود أونلاين</span>
+      </div>
+      <a class="btn btn-primary" href="index.html">فتح المحرر أونلاين</a>
+    </header>
+
+    <section class="hero">
+      <span class="pill">متاح للويب وWindows وmacOS</span>
+      <h1>اكتب أكوادك وشغّل معاينتك فوراً من المتصفح أو سطح المكتب</h1>
+      <p>
+        محرر أكواد يدعم العربية والإنجليزية، إدارة الملفات والمجلدات، معاينة مباشرة لصفحات الويب، طرفية أوامر، ونظام إضافات، مع إمكانية تحميل نسخة سطح المكتب لنظامي Windows وmacOS.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="index.html">ابدأ الآن أونلاين</a>
+        <a class="btn" href="#downloads">تحميل لـ Windows وMac</a>
+      </div>
+    </section>
+
+    <section class="downloads-grid" id="downloads">
+      <article class="download-card">
+        <div>
+          <h2>تحميل لـ Windows</h2>
+          <div class="meta">Windows 10 / 11 (64-bit) • صيغة .exe</div>
+          <p>نسخة مكتبية لنظام Windows مع إمكانية تشغيل التطبيق مباشرة أو تثبيته على الجهاز.</p>
+        </div>
+        <a class="btn btn-primary" id="downloadWindowsBtn" href="#" download>تحميل نسخة Windows</a>
+      </article>
+
+      <article class="download-card">
+        <div>
+          <h2>تحميل لـ macOS</h2>
+          <div class="meta">macOS (Apple Silicon / Intel) • صيغة .dmg</div>
+          <p>نسخة مخصصة لأجهزة Mac للعمل مباشرة من سطح المكتب بواجهة سريعة ومستقرة.</p>
+        </div>
+        <a class="btn btn-primary" id="downloadMacBtn" href="#" download>تحميل نسخة macOS</a>
+      </article>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <strong>معاينة مباشرة</strong>
+        <span>تحديث فوري لملفات HTML وCSS وJavaScript أثناء الكتابة.</span>
+      </div>
+      <div class="feature">
+        <strong>إدارة الملفات والمجلدات</strong>
+        <span>إنشاء، تعديل، فتح مجلدات، حفظ المشروع، وتصديره كملف مضغوط.</span>
+      </div>
+      <div class="feature">
+        <strong>دعم اللغتين العربية والإنجليزية</strong>
+        <span>تبديل اتجاه الواجهة والنصوص بضغطة زر.</span>
+      </div>
+      <div class="feature">
+        <strong>إضافات وطرفية</strong>
+        <span>تشغيل أوامر سريعة وتثبيت إضافات برمجية بامتداد .js.</span>
+      </div>
+    </section>
+
+    <div class="notice" id="statusNotice">
+      ملاحظة: استبدل روابط التحميل داخل الكود برابط ملفات الإصدار (مثل روابط GitHub Releases) ليعمل التحميل المباشر لجميع الزوار.
+    </div>
+  </div>
+
+  <script>
+    // ضع هنا روابط التحميل الفعلية لملفات Windows وMac
+    const DOWNLOAD_LINKS = {
+      windows: '', // مثال: 'https://github.com/USER/REPO/releases/download/v1.0.0/CodeEditor-Setup-1.0.0.exe'
+      mac: ''      // مثال: 'https://github.com/USER/REPO/releases/download/v1.0.0/CodeEditor-1.0.0-arm64.dmg'
+    };
+
+    const winBtn = document.getElementById('downloadWindowsBtn');
+    const macBtn = document.getElementById('downloadMacBtn');
+    const notice = document.getElementById('statusNotice');
+
+    function setupDownloadButton(btn, url, platformName) {
+      if (!btn) return;
+      if (url && url.trim()) {
+        btn.href = url.trim();
+        btn.addEventListener('click', () => {
+          notice.textContent = `جاري بدء تحميل نسخة ${platformName}...`;
+        });
+      } else {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          notice.textContent = `لم يتم ربط رابط تحميل ${platformName} بعد. أضف الرابط داخل DOWNLOAD_LINKS.${platformName === 'Windows' ? 'windows' : 'mac'} في ملف landing.html.`;
+        });
+      }
+    }
+
+    setupDownloadButton(winBtn, DOWNLOAD_LINKS.windows, 'Windows');
+    setupDownloadButton(macBtn, DOWNLOAD_LINKS.mac, 'macOS');
+  </script>
+</body>
+</html>
