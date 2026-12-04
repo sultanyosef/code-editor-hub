@@ -230,8 +230,8 @@
       <article class="download-card">
         <div>
           <h2>تحميل لـ Windows</h2>
-          <div class="meta">Windows 10 / 11 (64-bit) • صيغة .exe</div>
-          <p>نسخة مكتبية لنظام Windows مع إمكانية تشغيل التطبيق مباشرة أو تثبيته على الجهاز.</p>
+          <div class="meta">Windows 10 / 11 (64-bit) • ملف مضغوط .zip</div>
+          <p>نسخة مكتبية لنظام Windows — فك الضغط وشغّل المثبّت لتثبيت التطبيق على الجهاز.</p>
         </div>
         <a class="btn btn-primary" id="downloadWindowsBtn" href="#" download>تحميل نسخة Windows</a>
       </article>
@@ -266,15 +266,15 @@
     </section>
 
     <div class="notice" id="statusNotice">
-      ملاحظة: استبدل روابط التحميل داخل الكود برابط ملفات الإصدار (مثل روابط GitHub Releases) ليعمل التحميل المباشر لجميع الزوار.
+      نسخة Windows (v1.0.0) متاحة للتحميل المباشر عبر GitHub Releases.
     </div>
   </div>
 
   <script>
-    // ضع هنا روابط التحميل الفعلية لملفات Windows وMac
+    // روابط التحميل الفعلية لملفات Windows وMac
     const DOWNLOAD_LINKS = {
-      windows: '', // مثال: 'https://github.com/USER/REPO/releases/download/v1.0.0/CodeEditor-Setup-1.0.0.exe'
-      mac: ''      // مثال: 'https://github.com/USER/REPO/releases/download/v1.0.0/CodeEditor-1.0.0-arm64.dmg'
+      windows: 'https://github.com/sultanyosef/code-editor-hub/releases/download/v1.0.0/CodeEditorSetup.zip',
+      mac: '' // أضف رابط ملف macOS هنا عند توفره
     };
 
     const winBtn = document.getElementById('downloadWindowsBtn');
@@ -291,7 +291,7 @@
       } else {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
-          notice.textContent = `لم يتم ربط رابط تحميل ${platformName} بعد. أضف الرابط داخل DOWNLOAD_LINKS.${platformName === 'Windows' ? 'windows' : 'mac'} في ملف landing.html.`;
+          notice.textContent = `نسخة ${platformName} غير متوفرة حالياً.`;
         });
       }
     }
