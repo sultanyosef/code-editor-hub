@@ -232,8 +232,10 @@
       <article class="download-card">
         <div>
           <h2>تحميل لـ Windows</h2>
-          <div class="meta">Windows 10 / 11 (64-bit) • ملف مضغوط .zip</div>
-          <p>نسخة مكتبية لنظام Windows — فك الضغط وشغّل المثبّت لتثبيت التطبيق على الجهاز.</p>
+          <div class="meta">Windows 10 / 11 (64-bit) • CodeEditorSetup.zip</div>
+          <p>
+            حمّل الملف المضغوط، فك الضغط عنه، ثم شغّل التطبيق. إذا ظهرت شاشة حماية Windows اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».
+          </p>
         </div>
         <a class="btn btn-primary" id="downloadWindowsBtn" href="https://github.com/sultanyosef/code-editor-hub/releases/download/v1.0.0/CodeEditorSetup.zip" rel="noopener noreferrer" download>تحميل نسخة Windows</a>
       </article>
@@ -285,7 +287,7 @@
     if (winBtn && DOWNLOAD_LINKS.windows.trim()) {
       winBtn.href = DOWNLOAD_LINKS.windows.trim();
       winBtn.addEventListener('click', () => {
-        notice.textContent = 'جاري بدء تحميل نسخة Windows...';
+        notice.textContent = 'جاري بدء تحميل نسخة Windows (CodeEditorSetup.zip)...';
       });
     }
 
