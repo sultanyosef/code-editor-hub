@@ -16,7 +16,9 @@
       --border: rgba(255, 255, 255, 0.09);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -211,7 +213,7 @@
         <span class="brand-badge">&lt;/&gt;</span>
         <span>محرر كود أونلاين</span>
       </div>
-      <a class="btn btn-primary" href="index.html">فتح المحرر أونلاين</a>
+      <a class="btn btn-primary" href="./index.html">فتح المحرر أونلاين</a>
     </header>
 
     <section class="hero">
@@ -221,7 +223,7 @@
         محرر أكواد يدعم العربية والإنجليزية، إدارة الملفات والمجلدات، معاينة مباشرة لصفحات الويب، طرفية أوامر، ونظام إضافات، مع إمكانية تحميل نسخة سطح المكتب لنظامي Windows وmacOS.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="index.html">ابدأ الآن أونلاين</a>
+        <a class="btn btn-primary" href="./index.html">ابدأ الآن أونلاين</a>
         <a class="btn" href="#downloads">تحميل لـ Windows وMac</a>
       </div>
     </section>
@@ -233,7 +235,7 @@
           <div class="meta">Windows 10 / 11 (64-bit) • ملف مضغوط .zip</div>
           <p>نسخة مكتبية لنظام Windows — فك الضغط وشغّل المثبّت لتثبيت التطبيق على الجهاز.</p>
         </div>
-        <a class="btn btn-primary" id="downloadWindowsBtn" href="#" download>تحميل نسخة Windows</a>
+        <a class="btn btn-primary" id="downloadWindowsBtn" href="https://github.com/sultanyosef/code-editor-hub/releases/download/v1.0.0/CodeEditorSetup.zip" rel="noopener noreferrer" download>تحميل نسخة Windows</a>
       </article>
 
       <article class="download-card">
@@ -242,7 +244,7 @@
           <div class="meta">macOS (Apple Silicon / Intel) • صيغة .dmg</div>
           <p>نسخة مخصصة لأجهزة Mac للعمل مباشرة من سطح المكتب بواجهة سريعة ومستقرة.</p>
         </div>
-        <a class="btn btn-primary" id="downloadMacBtn" href="#" download>تحميل نسخة macOS</a>
+        <button type="button" class="btn btn-primary" id="downloadMacBtn">تحميل نسخة macOS</button>
       </article>
     </section>
 
@@ -265,39 +267,38 @@
       </div>
     </section>
 
-    <div class="notice" id="statusNotice">
+    <div class="notice" id="statusNotice" role="status" aria-live="polite">
       نسخة Windows (v1.0.0) متاحة للتحميل المباشر عبر GitHub Releases.
     </div>
   </div>
 
   <script>
-    // روابط التحميل الفعلية لملفات Windows وMac
     const DOWNLOAD_LINKS = {
       windows: 'https://github.com/sultanyosef/code-editor-hub/releases/download/v1.0.0/CodeEditorSetup.zip',
-      mac: '' // أضف رابط ملف macOS هنا عند توفره
+      mac: ''
     };
 
     const winBtn = document.getElementById('downloadWindowsBtn');
     const macBtn = document.getElementById('downloadMacBtn');
     const notice = document.getElementById('statusNotice');
 
-    function setupDownloadButton(btn, url, platformName) {
-      if (!btn) return;
-      if (url && url.trim()) {
-        btn.href = url.trim();
-        btn.addEventListener('click', () => {
-          notice.textContent = `جاري بدء تحميل نسخة ${platformName}...`;
-        });
-      } else {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          notice.textContent = `نسخة ${platformName} غير متوفرة حالياً.`;
-        });
-      }
+    if (winBtn && DOWNLOAD_LINKS.windows.trim()) {
+      winBtn.href = DOWNLOAD_LINKS.windows.trim();
+      winBtn.addEventListener('click', () => {
+        notice.textContent = 'جاري بدء تحميل نسخة Windows...';
+      });
     }
 
-    setupDownloadButton(winBtn, DOWNLOAD_LINKS.windows, 'Windows');
-    setupDownloadButton(macBtn, DOWNLOAD_LINKS.mac, 'macOS');
+    if (macBtn) {
+      macBtn.addEventListener('click', () => {
+        if (DOWNLOAD_LINKS.mac && DOWNLOAD_LINKS.mac.trim()) {
+          notice.textContent = 'جاري بدء تحميل نسخة macOS...';
+          window.open(DOWNLOAD_LINKS.mac.trim(), '_blank', 'noopener,noreferrer');
+        } else {
+          notice.textContent = 'نسخة macOS غير متوفرة حالياً.';
+        }
+      });
+    }
   </script>
 </body>
 </html>
